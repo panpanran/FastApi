@@ -139,7 +139,7 @@ git log --oneline -n 3
 
 git init
 git add .
-git commit -m "first commit"
+git commit -m "Change Readme.md"
 git branch -M main
 git remote add origin https://github.com/panpanran/FastApi.git
 git push -u origin main
