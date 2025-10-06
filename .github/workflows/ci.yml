@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 任选其一：uv 或 Poetry
+
+      # --- uv 方案 ---
+      - name: Install uv
+        run: pip install uv
+
+      - name: Install deps
+        run: |
+          uv sync --dev
+          uv pip list
+
+      - name: Lint (ruff)
+        run: uv run ruff check .
+
+      - name: Format check (black)
+        run: uv run black --check .
+
+      - name: Type check (mypy)
+        run: uv run mypy .
+
+      - name: Tests + coverage
+        run: |
+          uv run coverage run -m pytest
+          uv run coverage xml
+        env:
+          PYTHONPATH: .
+
+      # --- 如果你用 Poetry，把上面换成如下 ---
+      # - name: Install Poetry
+      #   run: pip install poetry
+      # - name: Install deps
+      #   run: poetry install
+      # - name: Lint (ruff)
+      #   run: poetry run ruff check .
+      # - name: Format check (black)
+      #   run: poetry run black --check .
+      # - name: Type check (mypy)
+      #   run: poetry run mypy .
+      # - name: Tests + coverage
+      #   run: |
+      #     poetry run coverage run -m pytest
+      #     poetry run coverage xml
+      #   env:
+      #     PYTHONPATH: .
+
+      - name: Upload coverage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml
+          path: coverage.xml
