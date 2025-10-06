@@ -110,10 +110,36 @@ uv run black .
 
 # 类型检查
 uv run mypy .
+uv run pytest -q
 
 # 覆盖率（如果之前是 0%，先确认 tests 下至少有 test_health.py 并能导入 app.main）
 uv run coverage erase
 uv run coverage run -m pytest
 uv run coverage report -m
 
+# uv 方案（推荐）
+uv add --dev httpx
+uv sync --dev
 
+.\scripts\dev.ps1 -Fix
+
+Set-Location C:\Users\panpa\Notes\Project\Python\FastApi\fastapi-mvp
+
+# 1) 是否在 git 仓库里
+git rev-parse --is-inside-work-tree
+
+# 2) 看远程
+git remote -v
+
+# 3) 看当前分支与上游
+git branch -vv
+
+# 4) 最近提交（有没有 commit）
+git log --oneline -n 3
+
+git init
+git add .
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/panpanran/FastApi.git
+git push -u origin main
